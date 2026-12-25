@@ -1,0 +1,92 @@
+{
+  "config": {
+    "bucket_edges": [
+      3.2,
+      6.0
+    ],
+    "alpha_lo": 0.12,
+    "alpha_hi": 0.08,
+    "min_width": 1.0,
+    "small_bucket_max_users": 35,
+    "non_shrinking_min_users": 15,
+    "subsample_repeats": 200,
+    "shrinkage_prior_users": 30.0,
+    "lambda_var": 0.2,
+    "sigma_floor_ratio": 0.55,
+    "clamp_sigma_mult": 1.5,
+    "n_low": 2.0,
+    "n_high": 7.0,
+    "seed": 42
+  },
+  "buckets": [
+    {
+      "center": 2.422910186351353,
+      "c_scale": 0.7395965775954955,
+      "q_lo": -0.12350459095282122,
+      "q_hi": -0.004603066846654759
+    },
+    {
+      "center": 3.9009972006223235,
+      "c_scale": 0.721531290575361,
+      "q_lo": -0.1550768542982729,
+      "q_hi": 0.352756185108676
+    },
+    {
+      "center": 9.139500188744835,
+      "c_scale": 0.7581455335980769,
+      "q_lo": 0.0,
+      "q_hi": 0.0
+    }
+  ],
+  "globals": {
+    "lambda_var": 0.2,
+    "sigma_floor_ratio": 0.55,
+    "clamp_sigma_mult": 1.5,
+    "n_low": 2.0,
+    "n_high": 7.0,
+    "z_alpha": 1.2815515655446006,
+    "gating_mode": 1.0,
+    "reserved": 0.0
+  },
+  "coldstart_cqr": {
+    "enabled": false,
+    "q_lo_cold": 0.0,
+    "q_hi_cold": 0.0,
+    "stats": null
+  },
+  "bucket_stats": [
+    {
+      "bucket": 0,
+      "n_cycles": 156,
+      "n_users": 37,
+      "method": "dunn_user_equal_cdf",
+      "non_shrinking_clamped": false,
+      "center": 2.422910186351353,
+      "q_lo": -0.12350459095282122,
+      "q_hi": -0.004603066846654759,
+      "c_scale": 0.7395965775954955
+    },
+    {
+      "bucket": 1,
+      "n_cycles": 40,
+      "n_users": 20,
+      "method": "small_bucket_subsample_shrink(lam=0.400)",
+      "non_shrinking_clamped": false,
+      "center": 3.9009972006223235,
+      "q_lo": -0.1550768542982729,
+      "q_hi": 0.352756185108676,
+      "c_scale": 0.721531290575361
+    },
+    {
+      "bucket": 2,
+      "n_cycles": 7,
+      "n_users": 2,
+      "method": "small_bucket_subsample_shrink(lam=0.062)+non_shrinking_floor",
+      "non_shrinking_clamped": true,
+      "center": 9.139500188744835,
+      "q_lo": 0.0,
+      "q_hi": 0.0,
+      "c_scale": 0.7581455335980769
+    }
+  ]
+}

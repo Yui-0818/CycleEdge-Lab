@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "release_status": "PRODUCTION_CHAMPION",
+  "engine_id": "statistical_adaptive_v2",
+  "state_class_name": "AdaptiveModelState",
+  "state_schema_version": 2,
+  "tree_weights_bytes": 0,
+  "state_json_max_bytes": 1024,
+  "alpha_mode": "asymmetric_q12_q50_q92",
+  "hermite_gate": {
+    "n_low": 2.0,
+    "n_high": 7.0
+  },
+  "experimental_hybrid_bundle": {
+    "engine_id": "hybrid_edge_ai_v1",
+    "model_id": "hybrid_mq_cb_sr_d4_t100_l2_15_w16",
+    "weights_file": "weights.piqb",
+    "weights_size_bytes": 24792,
+    "weights_sha256": "c8d9589b1e01cab01680c79c0f849f68c7da3728927d367ec5024a320a5c4222",
+    "status": "EXPERIMENTAL_FUTURE_READY",
+    "reason": "Utah clean-room cohort (M=581) too small for GBDT residual to beat closed-form adaptive_v2 on blind test_real; retained as verified PIQB v1 infrastructure for larger future clean-room cohorts."
+  }
+}

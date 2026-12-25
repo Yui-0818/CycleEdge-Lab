@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Clean-Room Data Provenance Allowlist & Quarantine Registry (Gate G-A1)
+# Single Source of Truth for training/validation/calibration data eligibility.
+
+schema_version: "1.0.0"
+policy: "clean_room_strict_allowlist"
+project_license: "PolyForm-Noncommercial-1.0.0"
+
+allowlist_training_and_calibration:
+  - dataset_id: "synthetic_biphasic_v1"
+    name: "PeriodIQ Biphasic Hierarchical Physiological Synthetic Corpus"
+    license_spdx: "PolyForm-Noncommercial-1.0.0"
+    allowed_splits: ["train_synth"]
+    storage_dir: "coding/data/synthetic"
+    source_type: "literature_parameterized_simulator"
+    notes: "Anchored strictly to published aggregate statistics (Bull 2019, Soumpasis 2020, Tatsumi 2020, AWHS 2023). Zero individual-level records."
+    required_for_eval: false
+
+  - dataset_id: "utah_creighton_crm"
+    name: "Utah / Creighton Model Cycle Length Dataset (The Hive)"
+    doi: "10.7278/S50d-4gxs-s4hj"
+    record_id: "3zhb1-48n69"
+    filename: "CrMcyclelength_share.csv"
+    expected_size_bytes: 106269
+    expected_md5: "9fbde613a3bbe1799ddaebd2a192ecf8"
+    download_url: "https://hive.utah.edu/api/records/3zhb1-48n69/files/CrMcyclelength_share.csv/content"
+    license_spdx: "CC-BY-NC-3.0"
+    license_notes: "Live-verified on Utah Hive record 3zhb1-48n69; compatible with PolyForm-Noncommercial-1.0.0."
+    allowed_splits: ["train_real", "val_real", "cal_real", "test_real"]
+    storage_dir: "coding/data/raw_cleanroom/utah_creighton"
+    dedup_against: ["utah_ceiba_2025"]
+
+  - dataset_id: "utah_ceiba_2025"
+    name: "Utah CEIBA 2025 Cycle Dataset"
+    doi: "10.7278/S5d-3xdq-sq8h"
+    license_spdx: "CC-BY-3.0"
+    allowed_splits: ["train_real", "val_real", "cal_real", "test_real"]
+    storage_dir: "coding/data/raw_cleanroom/utah_ceiba"
+    dedup_against: ["utah_creighton_crm"]
+    status: "optional_cleanroom"
+
+  - dataset_id: "padova_european_mcd"
+    name: "Padova European Menstrual Cycle Dataset"
+    license_spdx: "INSTITUTIONAL_APPROVAL_REQUIRED"
+    allowed_splits: ["train_real", "val_real", "cal_real", "test_real"]
+    storage_dir: "coding/data/raw_cleanroom/padova"
+    requires_approval_flag: true
+    approved: false
+    notes: "Must NOT be ingested until institutional compliance approval is explicitly recorded."
+
+quarantine_blind_eval_only:
+  - dataset_id: "marquette_nfp"
+    name: "Marquette University NFP Dataset (FedCycleData071012.csv)"
+    filename: "FedCycleData071012.csv"
+    download_url: "https://epublications.marquette.edu/cgi/viewcontent.cgi?filename=0&article=1007&context=data_nfp&type=additional"
+    license_spdx: "CC-BY-NC-ND-4.0"
+    reason: "NoDerivatives (ND) clause prohibits derivative model weights. Strictly zero-shot local blind evaluation only."
+    storage_dir: "coding/data/quarantine_eval/marquette_nfp"
+    allowed_in_training: false
+    allowed_in_validation: false
+    allowed_in_calibration: false
+    allowed_in_blind_eval: true
+
+  - dataset_id: "physionet_mcphases"
+    name: "PhysioNet mcPHASES Multimodal Dataset"
+    license_spdx: "PHYSIONET_CREDENTIALED_DUA"
+    reason: "Credentialed Data Use Agreement prohibits public derivative model weights. Strictly local blind evaluation only."
+    storage_dir: "coding/data/quarantine_eval/mcphases"
+    allowed_in_training: false
+    allowed_in_validation: false
+    allowed_in_calibration: false
+    allowed_in_blind_eval: true
+
+forbidden_columns_global:
+  - "MeanCycleLength"
+  - "MeanBleedingIntensity"
+  - "MeanMensesLength"
+  - "TotalNumberofHighDays"
+  - "TotalNumberofPeakDays"
+  - "LengthofLutealPhase"
+  - "EstimatedDayofOvulation"
+  - "Height"
+  - "BMI"
+  - "Weight"
+  - "weight_kg"
+  - "logging_frequency"
+  - "mood_tags"
+  - "pain_rolling_5d"
+  - "pain_rolling_7d"
+  - "pain_rolling_14d"
+
+split_policy:
+  method: "subject_stratified_four_way"
+  ratios:
+    train_real: 0.50
+    val_real: 0.15
+    cal_real: 0.15
+    test_real: 0.20
+  min_subjects_per_stratum: 50
+  real_only_eval_splits: ["val_real", "cal_real", "test_real"]

@@ -1,0 +1,125 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# PeriodIQ v4.0.0 Causal 7-Dimensional Feature Schema (Zero-UI-Change Baseline)
+# Incorporates Blueprint Conflict Resolution #1: stat.cld_med in `variability` family with canary ~2.0.
+
+schema_version: "1.0.0"
+engine_id: "hybrid_edge_ai_v1"
+num_features: 7
+
+features:
+  - slot: 0
+    key: "stat.lag1_dev"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "recent_rhythm"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: -15.0
+    valid_max: 20.0
+    fallback_value: null
+    canary_sample_f32: -1.5
+    definition: "clip(y_{t-1} - mu_stat, -15.0, +20.0), strictly causal on cycles[:t-1]"
+
+  - slot: 1
+    key: "stat.sd_raw_eb"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "variability"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.5
+    valid_max: 25.0
+    fallback_value: null
+    canary_sample_f32: 2.8
+    definition: "Weakly shrunk (df=1.5) lightly winsorized ([-20, +25]) empirical cycle SD (NOT MAD-squashed)"
+
+  - slot: 2
+    key: "stat.cld_med"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "variability"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 30.0
+    fallback_value: null
+    canary_sample_f32: 2.0
+    definition: "median(|y_k - y_{k-1}|) over causal valid consecutive cycle differences (Li et al. 2020)"
+
+  - slot: 3
+    key: "stat.n_eff"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "history_depth"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 20.0
+    fallback_value: null
+    canary_sample_f32: 6.0
+    definition: "Kish effective sample size W1^2 / W2 from AdaptiveModelState"
+
+  - slot: 4
+    key: "stat.anom_rate"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "variability"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 1.0
+    fallback_value: null
+    canary_sample_f32: 0.05
+    definition: "Causal historical fraction of anomalous cycles (|y_k - med_past| > 14.0)"
+
+  - slot: 5
+    key: "profile.age_years"
+    source: "profile"
+    signal_kind: "numeric"
+    family: "age_prior"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 12.0
+    valid_max: 60.0
+    fallback_value: null
+    canary_sample_f32: 29.0
+    definition: "Point-in-time age derived strictly from (referenceDate - birthday)"
+
+  - slot: 6
+    key: "profile.age_is_missing"
+    source: "profile"
+    signal_kind: "flag"
+    family: "age_prior"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "zero_one"
+    valid_min: 0.0
+    valid_max: 1.0
+    fallback_value: 1.0
+    canary_sample_f32: 0.0
+    definition: "1.0 if profile.age_years is null/NaN else 0.0"
+
+feature_families:
+  - "recent_rhythm"
+  - "variability"
+  - "history_depth"
+  - "age_prior"
+
+forbidden_features_v1:
+  - "profile.weight_kg"
+  - "profile.bmi"
+  - "daily.pain_rolling"
+  - "daily.flow_rolling"
+  - "daily.mood_rolling"
+  - "daily.mood_tags"
+  - "meta.logging_frequency"
+  - "stat.linear_slope"
+  - "stat.unregularized_diff1"
+  - "cycle.period_days_stats"
+  - "posthoc.mean_cycle_length"

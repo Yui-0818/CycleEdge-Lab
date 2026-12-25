@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Adaptive Statistical Core (statistical_adaptive_v2) Hyperparameters & Priors
+# Matches Blueprint §2.1 & Conflict Resolutions #2, #4, #5.
+
+schema_version: 2
+state_class_name: "AdaptiveModelState"
+valid_cycle_length_days:
+  min: 7
+  max: 90
+valid_period_days:
+  min: 2
+  max: 10
+ring_buffer_max_len: 12
+
+log_nig_priors:
+  alpha_0: 2.5  # Constant across all age strata (nu_0 = 2 * alpha_0 = 5.0)
+  interpolation: "piecewise_linear_midpoints"
+  null_age:
+    median_days: 29.0
+    mu_0: 3.36729583
+    sigma_w0: 0.110
+    tau_b0: 0.155
+    kappa_0: 0.503642
+    beta_0: 0.018150
+  strata:
+    - label: "<20"
+      midpoint_age: 17.5
+      median_days: 30.2
+      mu_0: 3.40784192
+      sigma_w0: 0.155
+      tau_b0: 0.175
+      kappa_0: 0.784490
+      beta_0: 0.036038
+    - label: "20-24"
+      midpoint_age: 22.5
+      median_days: 30.2
+      mu_0: 3.40784192
+      sigma_w0: 0.130
+      tau_b0: 0.165
+      kappa_0: 0.620753
+      beta_0: 0.025350
+    - label: "25-29"
+      midpoint_age: 27.5
+      median_days: 29.7
+      mu_0: 3.39114705
+      sigma_w0: 0.115
+      tau_b0: 0.155
+      kappa_0: 0.550468
+      beta_0: 0.019838
+    - label: "30-34"
+      midpoint_age: 32.5
+      median_days: 29.0
+      mu_0: 3.36729583
+      sigma_w0: 0.105
+      tau_b0: 0.145
+      kappa_0: 0.524376
+      beta_0: 0.016538
+    - label: "35-39"
+      midpoint_age: 37.5
+      median_days: 28.2
+      mu_0: 3.33932198
+      sigma_w0: 0.095
+      tau_b0: 0.135
+      kappa_0: 0.495199
+      beta_0: 0.013538
+    - label: "40-44"
+      midpoint_age: 42.5
+      median_days: 27.6
+      mu_0: 3.31781577
+      sigma_w0: 0.105
+      tau_b0: 0.145
+      kappa_0: 0.524376
+      beta_0: 0.016538
+    - label: "45-49"
+      midpoint_age: 47.5
+      median_days: 27.8
+      mu_0: 3.32503602
+      sigma_w0: 0.145
+      tau_b0: 0.175
+      kappa_0: 0.686531
+      beta_0: 0.031538
+    - label: ">=50"
+      midpoint_age: 52.5
+      median_days: 29.5
+      mu_0: 3.38439026
+      sigma_w0: 0.210
+      tau_b0: 0.220
+      kappa_0: 0.911157
+      beta_0: 0.066150
+
+huber_welford:
+  gamma_discount: 0.88
+  huber_k_mean: 1.345
+  huber_k_var: 2.0
+  fisher_consistency_c_var: 1.0409
+  s_pred_floor: 0.055
+  sigma_post_clip_days: [1.5, 18.0]
+
+skiptrack_fenton_wilkinson:
+  max_skipped_cycles_c: 3
+  beta_prior_alpha: 2.0
+  beta_prior_beta: 20.0
+  p_skip_clamp: [0.02, 0.25]
+  max_overdue_day: 120
+
+cusum_hawkins:
+  pre_gate_p1_min: 0.30
+  warmup_n_cp_min: 5
+  winsorize_u_abs: 2.8
+  drift_k: 0.75
+  mean_threshold: 4.90
+  var_threshold: 4.65
+  watch_threshold: 2.20
+  var_transform_offset: 0.82218
+  var_transform_scale: 0.34914
+  baseline_cap_n: 24
+  soft_reset_rho: 0.20
+  cooldown_cycles: 3
+
+prediction_intervals:
+  target_nominal_coverage: 0.80
+  asymmetric_default:
+    alpha_lo: 0.12
+    alpha_hi: 0.08
+    quantiles: [0.12, 0.50, 0.92]
+  symmetric_option:
+    alpha_lo: 0.10
+    alpha_hi: 0.10
+    quantiles: [0.10, 0.50, 0.90]
+
+ml_gating:
+  type: "cubic_hermite_n_eff"
+  n_low: 2.0
+  n_high: 7.0
+  clamp_sigma_mult: 1.5
+  lambda_var: 0.20
+  sigma_floor_days: 1.2
+  sigma_floor_ratio: 0.55
+  ood_sigma_mult: 4.0
+  ood_abs_max_days: 25.0

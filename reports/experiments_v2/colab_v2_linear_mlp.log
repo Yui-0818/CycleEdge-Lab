@@ -1,0 +1,22 @@
+[v2-linear] Running 9 configs x 5 seeds = 45 fits ...
+  [1/9] lin2_a0.01_wsynth_only_hard m7_mat_pb=0.8989 m0_mat_pb=0.9033 utah_pb=1.1435 sz=0.4KB
+  [2/9] lin2_a0.01_w64.0_hard m7_mat_pb=0.8988 m0_mat_pb=0.9028 utah_pb=1.1435 sz=0.4KB
+  [3/9] lin2_a0.1_wsynth_only_hard m7_mat_pb=0.9055 m0_mat_pb=0.9091 utah_pb=1.1442 sz=0.4KB
+  [4/9] lin2_a0.1_w64.0_hard m7_mat_pb=0.9055 m0_mat_pb=0.9088 utah_pb=1.1441 sz=0.4KB
+  [5/9] lin2_a1.0_wsynth_only_hard m7_mat_pb=0.9162 m0_mat_pb=0.9190 utah_pb=1.1450 sz=0.4KB
+  [6/9] lin2_a1.0_w64.0_hard m7_mat_pb=0.9160 m0_mat_pb=0.9187 utah_pb=1.1448 sz=0.4KB
+  [7/9] lin2_a10.0_wsynth_only_hard m7_mat_pb=0.9190 m0_mat_pb=0.9216 utah_pb=1.1452 sz=0.4KB
+  [8/9] lin2_a10.0_w64.0_hard m7_mat_pb=0.9187 m0_mat_pb=0.9214 utah_pb=1.1450 sz=0.4KB
+  [9/9] lin2_a0.1_w64_smooth m7_mat_pb=0.9053 m0_mat_pb=0.9087 utah_pb=1.1444 sz=0.4KB
+[v2-linear] Saved 90 rows -> reports/experiments_v2/shards/linear.csv
+[v2-mlp] Running 9 configs x 5 seeds = 45 fits ...
+  [1/9] mlp2_32x16_wd0.01_wsynth_only_hard m7_mat_pb=0.8926 m0_mat_pb=0.9005 utah_pb=1.1437 sz=4.4KB
+  [2/9] mlp2_32x16_wd0.01_w64.0_hard m7_mat_pb=0.8926 m0_mat_pb=0.9007 utah_pb=1.1435 sz=4.4KB
+  [3/9] mlp2_32x16_wd0.05_wsynth_only_hard m7_mat_pb=0.8923 m0_mat_pb=0.9006 utah_pb=1.1437 sz=4.4KB
+  [4/9] mlp2_32x16_wd0.05_w64.0_hard m7_mat_pb=0.8925 m0_mat_pb=0.9011 utah_pb=1.1436 sz=4.4KB
+  [5/9] mlp2_16x8_wd0.01_wsynth_only_hard m7_mat_pb=0.8928 m0_mat_pb=0.9012 utah_pb=1.1439 sz=1.8KB
+  [6/9] mlp2_16x8_wd0.01_w64.0_hard m7_mat_pb=0.8929 m0_mat_pb=0.9010 utah_pb=1.1437 sz=1.8KB
+  [7/9] mlp2_16x8_wd0.05_wsynth_only_hard m7_mat_pb=0.8929 m0_mat_pb=0.9014 utah_pb=1.1439 sz=1.8KB
+  [8/9] mlp2_16x8_wd0.05_w64.0_hard m7_mat_pb=0.8931 m0_mat_pb=0.9013 utah_pb=1.1437 sz=1.8KB
+  [9/9] mlp2_32x16_wd0.01_w64_smooth m7_mat_pb=0.8925 m0_mat_pb=0.9007 utah_pb=1.1437 sz=4.4KB
+[v2-mlp] Saved 90 rows -> reports/experiments_v2/shards/mlp.csv

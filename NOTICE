@@ -1,0 +1,13 @@
+Required Notice: Copyright (c) 2026 Yui_0818 (https://github.com/Yui-0818/CycleEdge-Lab)
+
+This software (CycleEdge-Lab — On-Device Physiological Cycle Forecasting Research & Pure-Dart Runtime)
+is licensed under the PolyForm Noncommercial License 1.0.0.
+Commercial use of any part of this software or its pretrained weights is strictly prohibited
+without separate written authorization from the copyright holder (aaaj6719@gmail.com).
+
+Third-Party Dataset Attribution (Clean-Room Allowlist):
+- Utah / Creighton Model Cycle Length Dataset (The Hive, University of Utah,
+  record 3zhb1-48n69, doi:10.7278/S50d-4gxs-s4hj), Stanford, J. B. et al.
+  License: Creative Commons Attribution-NonCommercial 3.0 Unported (CC-BY-NC-3.0).
+  Used strictly under noncommercial terms for offline research, calibration, and evaluation;
+  no raw individual records are redistributed in this repository.

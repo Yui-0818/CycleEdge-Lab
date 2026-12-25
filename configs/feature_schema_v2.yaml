@@ -1,0 +1,241 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# PeriodIQ ML v2.0.0 / App v4.1.0 Causal 14-Dimensional Multi-Signal Feature Schema
+# Slots 0..6 are bit-for-bit identical to feature_schema_v1.yaml (core7).
+# Slots 7..13 are ALL optional (`required: false`) zero-hardware / phone-only signals.
+# Note: `#2 lifecycle_state` is intentionally deferred and NOT part of v2.0.0.
+
+schema_version: "2.0.0"
+engine_id: "hybrid_edge_ai_v2"
+base_engine_id: "statistical_adaptive_v2_enhanced"
+num_features: 14
+core7_slots: [0, 1, 2, 3, 4, 5, 6]
+optional_v2_slots: [7, 8, 9, 10, 11, 12, 13]
+
+dual_regime_routing:
+  cold_start_regime: "n_valid_cycles < 6 (Layer 1 AdaptiveV2Enhanced + Layer 2 IntraCycleSignalFusion)"
+  mature_regime: "n_valid_cycles >= 6 (optional PIQB v1 F=14 residual ML with Modality Dropout vs Layer 1+2)"
+  supported_gate_modes: ["hard_n6", "smooth_n4_6"]
+
+features:
+  # --- Slots 0..6: Identical to feature_schema_v1.yaml (core7) ---
+  - slot: 0
+    key: "stat.lag1_dev"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "recent_rhythm"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: -15.0
+    valid_max: 20.0
+    fallback_value: null
+    canary_sample_f32: -1.5
+    definition: "clip(y_{t-1} - mu_stat, -15.0, +20.0), strictly causal on cycles[:t-1]"
+
+  - slot: 1
+    key: "stat.sd_raw_eb"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "variability"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.5
+    valid_max: 25.0
+    fallback_value: null
+    canary_sample_f32: 2.8
+    definition: "Weakly shrunk (df=1.5) lightly winsorized ([-20, +25]) empirical cycle SD"
+
+  - slot: 2
+    key: "stat.cld_med"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "variability"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 30.0
+    fallback_value: null
+    canary_sample_f32: 2.0
+    definition: "median(|y_k - y_{k-1}|) over causal valid consecutive cycle differences"
+
+  - slot: 3
+    key: "stat.n_eff"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "history_depth"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 20.0
+    fallback_value: null
+    canary_sample_f32: 6.0
+    definition: "Kish effective sample size W1^2 / W2 from AdaptiveModelState"
+
+  - slot: 4
+    key: "stat.anom_rate"
+    source: "statistical_state"
+    signal_kind: "numeric"
+    family: "variability"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 1.0
+    fallback_value: null
+    canary_sample_f32: 0.05
+    definition: "Causal historical fraction of anomalous cycles (|y_k - med_past| > 14.0)"
+
+  - slot: 5
+    key: "profile.age_years"
+    source: "profile"
+    signal_kind: "numeric"
+    family: "age_prior"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 12.0
+    valid_max: 60.0
+    fallback_value: null
+    canary_sample_f32: 29.0
+    definition: "Point-in-time age derived strictly from (referenceDate - birthday)"
+
+  - slot: 6
+    key: "profile.age_is_missing"
+    source: "profile"
+    signal_kind: "flag"
+    family: "age_prior"
+    required: true
+    nan_treatment: "AsFalse"
+    missing_encoding: "zero_one"
+    valid_min: 0.0
+    valid_max: 1.0
+    fallback_value: 1.0
+    canary_sample_f32: 0.0
+    definition: "1.0 if profile.age_years is null/NaN else 0.0"
+
+  # --- Slots 7..13: Optional v2.0 / App v4.1.0 Multi-Signal Extensions (ALL required: false) ---
+  - slot: 7
+    key: "profile.self_regularity_code"
+    source: "onboarding_prior"
+    signal_kind: "category"
+    family: "onboarding_prior"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 2.0
+    fallback_value: null
+    canary_sample_f32: 0.0
+    definition: "Optional self-reported regularity (S1): 0.0=regular, 1.0=moderate, 2.0=irregular, NaN=skipped"
+
+  - slot: 8
+    key: "cycle.recent_disruptor_rate"
+    source: "cycle_disruptors"
+    signal_kind: "numeric"
+    family: "disruptors"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 1.0
+    fallback_value: null
+    canary_sample_f32: 0.0
+    definition: "Causal fraction of recent completed cycles (last <= 6) with disruptor_flags != 0 (#1)"
+
+  - slot: 9
+    key: "weight.delta_90d_pct"
+    source: "weight_logs"
+    signal_kind: "numeric"
+    family: "metabolic_shift"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: -0.30
+    valid_max: 0.30
+    fallback_value: null
+    canary_sample_f32: 0.0
+    definition: "Causal 90-day relative weight change (W_recent - W_baseline) / W_baseline from timestamped weight_logs (#3, zero height/BMI)"
+
+  - slot: 10
+    key: "phone.tz_shift_hours"
+    source: "timezone_obs"
+    signal_kind: "numeric"
+    family: "circadian_shift"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 0.0
+    valid_max: 14.0
+    fallback_value: null
+    canary_sample_f32: 0.0
+    definition: "Max absolute local UTC offset jump in hours during current cycle strictly <= referenceDate (#4, zero GPS/perms)"
+
+  - slot: 11
+    key: "signal.mucus_peak_cd"
+    source: "cervical_mucus"
+    signal_kind: "numeric"
+    family: "ovulation_mucus"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: 7.0
+    valid_max: 45.0
+    fallback_value: null
+    canary_sample_f32: 14.0
+    definition: "Confirmed causal cervical mucus Peak Day cycle-day offset (eggwhite -> dry/sticky <= referenceDate, #5 Opt-in)"
+
+  - slot: 12
+    key: "signal.ppg_rhr_luteal_delta"
+    source: "ppg_rhr"
+    signal_kind: "numeric"
+    family: "ovulation_ppg"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "nan"
+    valid_min: -5.0
+    valid_max: 12.0
+    fallback_value: null
+    canary_sample_f32: 0.0
+    definition: "Causal sustained luteal RHR elevation (bpm) above follicular baseline from SQI>=0.75 camera PPG readings (#6 Opt-in)"
+
+  - slot: 13
+    key: "signal.active_modality_mask"
+    source: "derived_mask"
+    signal_kind: "flag"
+    family: "modality_meta"
+    required: false
+    nan_treatment: "AsFalse"
+    missing_encoding: "zero_bitmask"
+    valid_min: 0.0
+    valid_max: 63.0
+    fallback_value: 0.0
+    canary_sample_f32: 0.0
+    definition: "6-bit integer mask of active optional signals: bit0=S1, bit1=#1, bit2=#3, bit3=#4, bit4=#5, bit5=#6"
+
+feature_families:
+  - "recent_rhythm"
+  - "variability"
+  - "history_depth"
+  - "age_prior"
+  - "onboarding_prior"
+  - "disruptors"
+  - "metabolic_shift"
+  - "circadian_shift"
+  - "ovulation_mucus"
+  - "ovulation_ppg"
+  - "modality_meta"
+
+forbidden_features_v2:
+  - "profile.weight_kg_raw"
+  - "profile.height_cm"
+  - "profile.bmi"
+  - "profile.lifecycle_state"  # Deferred by user decision (not in v2.0.0 scope)
+  - "daily.pain_rolling"
+  - "daily.flow_rolling"
+  - "daily.mood_rolling"
+  - "daily.mood_tags"
+  - "meta.logging_frequency"
+  - "posthoc.mean_cycle_length"

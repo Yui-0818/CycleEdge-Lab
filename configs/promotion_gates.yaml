@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Go / No-Go Model Promotion Gates (Blueprint §5.3 & 02_eval_promotion_gate.md)
+# P0 gates are hard veto gates; P1 gates are advisory/guardrail checks.
+
+schema_version: "1.0.0"
+
+gates:
+  compliance_and_leakage:
+    G_A1_cleanroom_allowlist:
+      priority: "P0"
+      require_100pct_allowlist: true
+      quarantine_rows_in_train_val_cal: 0
+    G_A2_leakage_guards:
+      priority: "P0"
+      required_passing_checks: 6
+      total_checks: 6
+    G_A3_golden_parity:
+      priority: "P0"
+      stat_v1_golden_count: 71
+      stat_v1_max_abs_err: 1.0e-9
+      adaptive_v2_golden_count: 6
+      adaptive_v2_max_abs_err_days: 1.0e-2
+      incremental_vs_replay_max_err: 1.0e-12
+      special_math_tolerances:
+        log1p: 1.0e-15
+        log_normal_sf: 1.0e-12
+        lgamma: 1.0e-14
+        log_student_t_sf: 1.0e-13
+        norm_inv: 1.0e-14
+        student_t_quantile: 1.0e-10
+
+  point_accuracy:
+    G_B1_overall_test_real:
+      priority: "P0"
+      max_delta_mae_days: -0.10
+      bootstrap_ci95_upper_strict_lt: 0.00
+      hit_rate_pm3d_min_delta: 0.00
+    G_B2_stratified_non_degradation:
+      priority: "P0"
+      regular_sd_lt_3_2_ci95_upper_max: 0.00
+      moderate_sd_3_2_to_6_0_ci95_upper_max: 0.00
+    G_B3_overdue_and_skiptrack:
+      priority: "P0"
+      overdue_plus5_plus7_mae_reduction_min: 0.40
+      skiptrack_brier_max: 0.20
+
+  probabilistic_calibration:
+    G_C1_coverage_and_non_crossing:
+      priority: "P0"
+      target_coverage: 0.80
+      large_stratum_min_users: 300
+      large_stratum_coverage_range: [0.77, 0.83]
+      small_stratum_coverage_range: [0.74, 0.86]
+      small_stratum_ci95_must_intersect: [0.77, 0.83]
+      quantile_crossing_rate_max: 0.0
+    G_C2_crps_and_pinball:
+      priority: "P0"
+      day1_discrete_crps_reduction_min: 0.05
+      overdue_plus5_plus7_crps_reduction_min: 0.50
+      tail_pinball_reduction_min: 0.30
+    G_C3_pit_uniformity:
+      priority: "P0"
+      num_bins: 10
+      max_bin_deviation: 0.025
+      total_l1_max: 0.12
+    G_C4_asymmetric_psychological_cost:
+      priority: "P0"
+      cost_1_to_1_5_must_beat_stat_v1: true
+      cost_1_to_2_0_must_beat_stat_v1: true
+      early_unwarned_rate_max: 0.125
+      late_false_overdue_rate_max: 0.105
+    G_C5_quarantine_blind_eval:
+      priority: "P1"
+      datasets: ["marquette_nfp", "physionet_mcphases"]
+      must_not_degrade_vs_stat_v1: true
+
+  adversarial_stress_tests:
+    G_D1_stress_suite:
+      priority: "P0"
+      ST_01_coldstart_ml_gate_zero: true
+      ST_02_sparse_user_zero_nan: true
+      ST_03_pcos_false_skip_rate_max: 0.10
+      ST_04_missed_cycle_median_drift_max_days: 0.10
+      ST_04_cusum_false_reset_when_p1_lt_0_30_max: 0.0
+      ST_05_unlabeled_shock_drift_max_days: 0.50
+      ST_05_unlabeled_shock_vs_stat_v1_ratio_max: 0.50
+      ST_05_true_changepoint_reset_max_cycles: 3
+      ST_06_replay_determinism_sequences: 200
+
+  on_device_resources_and_safety:
+    G_E1_bundle_and_state_size:
+      priority: "P0"
+      default_bundle_soft_budget_bytes: 204800  # Empirical flexibility per DECISIONS.md D-10 (4GB RAM phone target)
+      target_device_ram_gb: 4
+      state_json_max_bytes: 1024
+      zero_new_native_libs: true
+    G_E2_latency:
+      priority: "P0"
+      single_predict_p99_ms_max: 5.0
+      single_predict_p99_ms_target: 1.0
+      replay_100_cycles_p99_ms_max: 10.0
+    G_E3_cross_language_parity:
+      priority: "P0"
+      golden_sample_count: 500
+      python_vs_dart_max_abs_err_days: 1.0e-6
+      canary_self_test_tol: 1.0e-12
+      fault_injection_fallback_rate: 1.0

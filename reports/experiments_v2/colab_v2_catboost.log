@@ -1,0 +1,19 @@
+[v2-catboost] Running 17 configs x 5 seeds = 85 fits ...
+  [1/17] cb2_d3_t60_l2_15_wsynth_only_hard m7_mat_pb=0.8970 m0_mat_pb=0.9019 utah_pb=1.1437 sz=7.9KB
+  [2/17] cb2_d3_t60_l2_15_w16.0_hard m7_mat_pb=0.8974 m0_mat_pb=0.9018 utah_pb=1.1437 sz=7.9KB
+  [3/17] cb2_d3_t60_l2_15_w64.0_hard m7_mat_pb=0.8983 m0_mat_pb=0.9018 utah_pb=1.1435 sz=7.9KB
+  [4/17] cb2_d4_t80_l2_15_wsynth_only_hard m7_mat_pb=0.8944 m0_mat_pb=0.9004 utah_pb=1.1436 sz=19.6KB
+  [5/17] cb2_d4_t80_l2_15_w16.0_hard m7_mat_pb=0.8947 m0_mat_pb=0.9005 utah_pb=1.1436 sz=19.6KB
+  [6/17] cb2_d4_t80_l2_15_w64.0_hard m7_mat_pb=0.8958 m0_mat_pb=0.9010 utah_pb=1.1436 sz=19.6KB
+  [7/17] cb2_d4_t120_l2_15_wsynth_only_hard m7_mat_pb=0.8936 m0_mat_pb=0.8997 utah_pb=1.1436 sz=29.1KB
+  [8/17] cb2_d4_t120_l2_15_w16.0_hard m7_mat_pb=0.8938 m0_mat_pb=0.8996 utah_pb=1.1437 sz=29.1KB
+  [9/17] cb2_d4_t120_l2_15_w64.0_hard m7_mat_pb=0.8945 m0_mat_pb=0.9002 utah_pb=1.1438 sz=29.1KB
+  [10/17] cb2_d4_t120_l2_30_wsynth_only_hard m7_mat_pb=0.8937 m0_mat_pb=0.8996 utah_pb=1.1436 sz=29.1KB
+  [11/17] cb2_d4_t120_l2_30_w16.0_hard m7_mat_pb=0.8936 m0_mat_pb=0.8995 utah_pb=1.1437 sz=29.1KB
+  [12/17] cb2_d4_t120_l2_30_w64.0_hard m7_mat_pb=0.8944 m0_mat_pb=0.9002 utah_pb=1.1435 sz=29.1KB
+  [13/17] cb2_d5_t100_l2_30_wsynth_only_hard m7_mat_pb=0.8936 m0_mat_pb=0.8997 utah_pb=1.1436 sz=46.7KB
+  [14/17] cb2_d5_t100_l2_30_w16.0_hard m7_mat_pb=0.8937 m0_mat_pb=0.8994 utah_pb=1.1432 sz=46.7KB
+  [15/17] cb2_d5_t100_l2_30_w64.0_hard m7_mat_pb=0.8945 m0_mat_pb=0.9004 utah_pb=1.1434 sz=46.7KB
+  [16/17] cb2_d4_t120_l2_15_wsynth_only_smooth m7_mat_pb=0.8939 m0_mat_pb=0.9012 utah_pb=1.1440 sz=29.1KB
+  [17/17] cb2_d4_t120_l2_15_w64.0_smooth m7_mat_pb=0.8949 m0_mat_pb=0.9010 utah_pb=1.1440 sz=29.1KB
+[v2-catboost] Saved 170 rows -> reports/experiments_v2/shards/catboost.csv

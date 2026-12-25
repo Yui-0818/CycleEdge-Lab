@@ -1,0 +1,27 @@
+[catboost] Running 25 configs x 5 seeds = 125 fits ...
+  [1/25] cb_d3_t40_l2_15_w16 last_val_pinball=1.1710 val_mae=3.2701 size=5.3KB
+  [2/25] cb_d3_t80_l2_15_w16 last_val_pinball=1.1705 val_mae=3.2700 size=10.3KB
+  [3/25] cb_d3_t100_l2_15_w16 last_val_pinball=1.1702 val_mae=3.2699 size=12.8KB
+  [4/25] cb_d3_t150_l2_15_w16 last_val_pinball=1.1681 val_mae=3.2700 size=19.0KB
+  [5/25] cb_d4_t40_l2_15_w16 last_val_pinball=1.1712 val_mae=3.2701 size=9.9KB
+  [6/25] cb_d4_t80_l2_15_w16 last_val_pinball=1.1693 val_mae=3.2700 size=19.4KB
+  [7/25] cb_d4_t100_l2_15_w16 last_val_pinball=1.1686 val_mae=3.2700 size=24.2KB
+  [8/25] cb_d4_t150_l2_15_w16 last_val_pinball=1.1677 val_mae=3.2700 size=36.1KB
+  [9/25] cb_d5_t40_l2_15_w16 last_val_pinball=1.1703 val_mae=3.2702 size=18.9KB
+  [10/25] cb_d5_t80_l2_15_w16 last_val_pinball=1.1692 val_mae=3.2701 size=37.3KB
+  [11/25] cb_d5_t100_l2_15_w16 last_val_pinball=1.1686 val_mae=3.2702 size=46.6KB
+  [12/25] cb_d5_t150_l2_15_w16 last_val_pinball=1.1676 val_mae=3.2701 size=69.7KB
+  [13/25] cb_d4_t100_l2_5_w16 last_val_pinball=1.1686 val_mae=3.2700 size=24.2KB
+  [14/25] cb_d4_t100_l2_30_w16 last_val_pinball=1.1686 val_mae=3.2700 size=24.2KB
+  [15/25] cb_d4_t100_l2_15_w_real_only last_val_pinball=1.1611 val_mae=3.2679 size=24.2KB
+  [16/25] cb_d4_t100_l2_15_w_4.0 last_val_pinball=1.1579 val_mae=3.2696 size=24.2KB
+  [17/25] cb_d4_t100_l2_15_w_8.0 last_val_pinball=1.1634 val_mae=3.2700 size=24.2KB
+  [18/25] cb_d4_t100_l2_15_w_64.0 last_val_pinball=1.1676 val_mae=3.2690 size=24.2KB
+  [19/25] cb_d4_t100_l2_15_w_synth_only last_val_pinball=1.1554 val_mae=3.2699 size=24.2KB
+  [20/25] cb_ablate_core7_plus_lag2_d4_t80_w16 last_val_pinball=1.1683 val_mae=3.2701 size=19.5KB
+  [21/25] cb_ablate_core7_plus_lag2_d4_t80_real last_val_pinball=1.1608 val_mae=3.2681 size=19.5KB
+  [22/25] cb_ablate_pruned5_no_age_d4_t80_w16 last_val_pinball=1.1721 val_mae=3.2701 size=19.4KB
+  [23/25] cb_ablate_pruned5_no_age_d4_t80_real last_val_pinball=1.1608 val_mae=3.2682 size=19.4KB
+  [24/25] cb_ablate_pruned4_core_d4_t80_w16 last_val_pinball=1.1722 val_mae=3.2699 size=19.4KB
+  [25/25] cb_ablate_pruned4_core_d4_t80_real last_val_pinball=1.1618 val_mae=3.2680 size=19.4KB
+[catboost] Saved 125 rows -> reports/experiments/shards/catboost.csv

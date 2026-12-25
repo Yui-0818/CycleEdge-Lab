@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data, artifacts & scratch tools (never commit raw/processed data or temp scripts)
+/data/
+/artifacts/
+/tools/temp/
+catboost_info/
+*.parquet
+*.feather
+*.csv
+*.xlsx
+*.xls
+*.db
+*.sqlite*
+*.bak
+*.piqb
+!pretrained/**/*.piqb
+*.pkl
+*.joblib
+*.onnx
+
+# Dart / Flutter
+.dart_tool/
+.packages
+pubspec.lock
+
+# Secrets & OS
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+.DS_Store
+Thumbs.db

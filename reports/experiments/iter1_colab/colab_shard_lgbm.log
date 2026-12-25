@@ -1,0 +1,14 @@
+[lgbm] Running 12 configs x 5 seeds = 60 fits ...
+  [1/12] lgbm_d3_t40_l15_mc40_w16 last_val_pinball=1.1682 val_mae=3.2703 size=11.8KB
+  [2/12] lgbm_d3_t80_l15_mc40_w16 last_val_pinball=1.1678 val_mae=3.2703 size=23.5KB
+  [3/12] lgbm_d3_t100_l15_mc40_w16 last_val_pinball=1.1675 val_mae=3.2702 size=29.4KB
+  [4/12] lgbm_d4_t40_l15_mc40_w16 last_val_pinball=1.1686 val_mae=3.2704 size=26.5KB
+  [5/12] lgbm_d4_t80_l15_mc40_w16 last_val_pinball=1.1668 val_mae=3.2705 size=53.0KB
+  [6/12] lgbm_d4_t100_l15_mc40_w16 last_val_pinball=1.1665 val_mae=3.2705 size=66.0KB
+  [7/12] lgbm_d3_t80_l5_mc30_w16 last_val_pinball=1.1678 val_mae=3.2703 size=23.5KB
+  [8/12] lgbm_d3_t80_l5_mc60_w16 last_val_pinball=1.1678 val_mae=3.2703 size=23.5KB
+  [9/12] lgbm_d3_t80_l15_mc30_w16 last_val_pinball=1.1678 val_mae=3.2703 size=23.5KB
+  [10/12] lgbm_d3_t80_l15_mc60_w16 last_val_pinball=1.1678 val_mae=3.2703 size=23.5KB
+  [11/12] lgbm_d3_t80_l15_mc40_w_real_only last_val_pinball=1.1610 val_mae=3.2677 size=20.7KB
+  [12/12] lgbm_d3_t80_l15_mc40_w_64.0 last_val_pinball=1.1679 val_mae=3.2691 size=23.5KB
+[lgbm] Saved 60 rows -> reports/experiments/shards/lgbm.csv

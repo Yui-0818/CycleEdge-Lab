@@ -1,0 +1,14 @@
+name: periodiq_dart_runtime
+description: Zero-dependency pure-Dart on-device inference runtime for PeriodIQ (statistical_adaptive_v2 + hybrid PIQB v1).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+# STRICT RULE: zero external runtime dependencies.
+dependencies:
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.32.0

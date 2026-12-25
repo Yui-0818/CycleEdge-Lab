@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-25T13:05:16Z",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_count": 8,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "mem_info": {
+    "MemTotal": "53467180 kB",
+    "MemAvailable": "52058548 kB",
+    "SwapTotal": "0 kB"
+  },
+  "disk_content": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         226G  528M  226G   1% /",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cpu",
+    "yaml": "6.0.5",
+    "pyarrow": "23.0.1"
+  },
+  "cache_files": {
+    "cal_v2_full.parquet": 5845269,
+    "train_v2_mature.parquet": 17594295,
+    "utah_real_v2_cache.parquet": 206093,
+    "val_v2_full.parquet": 5829727
+  }
+}
